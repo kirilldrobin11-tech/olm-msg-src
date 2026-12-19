@@ -15,6 +15,9 @@ COPY app.py api.py db.py security.py serve.py sse.py ./
 COPY templates ./templates
 COPY static ./static
 
+# The wasm binary is stored via git-lfs upstream; fetch the real bytes.
+RUN python -c "import urllib.request; urllib.request.urlretrieve('https://huggingface.co/datasets/rgkho/olm-msg/resolve/main/static/wasm/olm_wasm_bg.wasm', 'static/wasm/olm_wasm_bg.wasm')"
+
 RUN mkdir -p /data
 
 EXPOSE 7860
