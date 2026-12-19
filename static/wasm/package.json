@@ -1,0 +1,17 @@
+{
+  "name": "olm-wasm",
+  "type": "module",
+  "description": "Thin WebAssembly wrapper around vodozemac for OLM MSG",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "files": [
+    "olm_wasm_bg.wasm",
+    "olm_wasm.js",
+    "olm_wasm.d.ts"
+  ],
+  "main": "olm_wasm.js",
+  "types": "olm_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

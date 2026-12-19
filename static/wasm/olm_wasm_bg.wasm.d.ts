@@ -1,0 +1,38 @@
+/* tslint:disable */
+/* eslint-disable */
+export const memory: WebAssembly.Memory;
+export const __wbg_inboundsession_free: (a: number, b: number) => void;
+export const __wbg_olmaccount_free: (a: number, b: number) => void;
+export const __wbg_olmsession_free: (a: number, b: number) => void;
+export const fingerprint: (a: number, b: number) => [number, number, number, number];
+export const inboundsession_plaintext: (a: number) => [number, number];
+export const inboundsession_take_session: (a: number) => [number, number, number];
+export const olmaccount_create_inbound_session: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number];
+export const olmaccount_create_outbound_session: (a: number, b: number, c: number, d: number, e: number) => [number, number, number];
+export const olmaccount_curve25519_key: (a: number) => [number, number];
+export const olmaccount_ed25519_key: (a: number) => [number, number];
+export const olmaccount_from_pickle: (a: number, b: number, c: number, d: number) => [number, number, number];
+export const olmaccount_generate_one_time_keys: (a: number, b: number) => [number, number, number, number];
+export const olmaccount_identity_keys: (a: number) => [number, number, number, number];
+export const olmaccount_mark_keys_as_published: (a: number) => void;
+export const olmaccount_max_number_of_one_time_keys: (a: number) => number;
+export const olmaccount_new: () => number;
+export const olmaccount_one_time_keys: (a: number) => [number, number, number, number];
+export const olmaccount_pickle: (a: number, b: number, c: number) => [number, number, number, number];
+export const olmaccount_sign: (a: number, b: number, c: number) => [number, number];
+export const olmaccount_stored_one_time_key_count: (a: number) => number;
+export const olmsession_decrypt: (a: number, b: number, c: number, d: number) => [number, number, number, number];
+export const olmsession_encrypt: (a: number, b: number, c: number) => [number, number, number, number];
+export const olmsession_from_pickle: (a: number, b: number, c: number, d: number) => [number, number, number];
+export const olmsession_has_received_message: (a: number) => number;
+export const olmsession_pickle: (a: number, b: number, c: number) => [number, number, number, number];
+export const olmsession_session_id: (a: number) => [number, number];
+export const verify_signature: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number];
+export const __wbindgen_exn_store: (a: number) => void;
+export const __externref_table_alloc: () => number;
+export const __wbindgen_externrefs: WebAssembly.Table;
+export const __wbindgen_malloc: (a: number, b: number) => number;
+export const __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
+export const __wbindgen_free: (a: number, b: number, c: number) => void;
+export const __externref_table_dealloc: (a: number) => void;
+export const __wbindgen_start: () => void;

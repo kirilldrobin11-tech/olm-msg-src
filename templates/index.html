@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru" data-motion="full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="OLM MSG — защищённый мессенджер с оконечным шифрованием Olm. Только текст, только тёмная тема."
+    />
+    <title>OLM MSG</title>
+
+    <link rel="icon" href="/static/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/static/fonts/golos-text-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/static/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/static/fonts/handjet-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="modulepreload" href="/static/js/main.js" />
+
+    <link rel="stylesheet" href="/static/css/fonts.css" />
+    <link rel="stylesheet" href="/static/css/tokens.css" />
+    <link rel="stylesheet" href="/static/css/base.css" />
+    <link rel="stylesheet" href="/static/css/layout.css" />
+    <link rel="stylesheet" href="/static/css/components.css" />
+    <link rel="stylesheet" href="/static/css/views.css" />
+    <link rel="stylesheet" href="/static/css/pixel.css" />
+    <link rel="stylesheet" href="/static/css/motion.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="boot" role="status" aria-label="Загрузка OLM MSG">
+        <div class="boot__brand"><span class="brand-bracket">[</span>OLM<span class="brand-bracket">]</span>MSG<span class="boot__dot"></span></div>
+        <div class="boot__bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="boot__meta">инициализация интерфейса</div>
+      </div>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+    <noscript>
+      <div class="noscript">
+        OLM MSG требует JavaScript. Без него интерфейс и шифрование не работают.
+      </div>
+    </noscript>
+
+    <script src="/static/vendor/hash-wasm-argon2.js"></script>
+    <script type="module" src="/static/js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+/* =========================================================
+   OLM MSG — fonts
+   Locally hosted, SIL OFL 1.1, full Cyrillic + Latin coverage:
+   - Golos Text (variable 400–900)   → headings, body, UI
+   - JetBrains Mono (variable 100–800) → codes, fingerprints, status
+   - Handjet (variable)              → dot-matrix glyph layer only
+   ========================================================= */
+
+@font-face {
+  font-family: "Golos Text";
+  src: url("/static/fonts/golos-text-var.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/static/fonts/jetbrains-mono-var.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Handjet";
+  src: url("/static/fonts/handjet-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

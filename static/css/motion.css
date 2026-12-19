@@ -1,0 +1,203 @@
+/* =========================================================
+   OLM MSG — motion layer
+   Only transform/opacity animations live here; the heavy
+   dot-matrix scenes are rendered by GlyphStage on a single
+   low-resolution canvas (static/js/motion/glyph-stage.js).
+   No keyframes on box-shadow, clip-path, filter, mask or
+   backdrop-filter. Everything respects reduced motion.
+   ========================================================= */
+
+/* ---------- GlyphStage overlay ---------- */
+
+.glyph-stage {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 900;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glyph-stage[hidden] {
+  display: none;
+}
+
+.glyph-stage__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* Flat red edge flash for critical danger (opacity animated via WAAPI) */
+.danger-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  border-top: 2px solid var(--red);
+  border-bottom: 2px solid var(--red);
+  background: rgba(225, 6, 0, 0.08);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Message bubbles (opacity + transform only) ---------- */
+
+.msg--sent .msg__bubble {
+  animation: msg-sent 200ms var(--ease-out) both;
+}
+
+.msg--pulse .msg__bubble {
+  animation: msg-received 260ms var(--ease-out) both;
+}
+
+@keyframes msg-sent {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes msg-received {
+  from {
+    opacity: 0.45;
+    transform: translate3d(0, 5px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- Success tick draw (SVG stroke, functional) ---------- */
+
+.tick-draw path {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+}
+
+.is-done .tick-draw path {
+  animation: tick-draw 380ms var(--ease-out) 60ms forwards;
+}
+
+@keyframes tick-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Typing indicator: square dots stepping ---------- */
+
+.typing i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 0;
+  animation: typing-step 1s steps(1, end) infinite;
+}
+
+.typing i:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.typing i:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+@keyframes typing-step {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translate3d(0, 0, 0);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+/* ---------- Old decorative rings: static (scene handles the ceremony) ---------- */
+
+.auth-lock__rings::before,
+.auth-lock__rings::after {
+  animation: none;
+}
+
+.keygen::before {
+  animation: none;
+}
+
+/* ---------- Route entry (fallback when no GlyphStage sweep) ---------- */
+
+.page-enter {
+  animation: page-enter 200ms var(--ease-out) both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph-stage {
+    display: none !important;
+  }
+
+  .danger-flash {
+    display: none !important;
+  }
+
+  .msg--sent .msg__bubble,
+  .msg--pulse .msg__bubble,
+  .typing i,
+  .page-enter,
+  .is-done .tick-draw path {
+    animation: none !important;
+  }
+
+  .is-done .tick-draw path {
+    stroke-dashoffset: 0;
+  }
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+html[data-motion="reduced"] .glyph-stage,
+html[data-motion="reduced"] .danger-flash {
+  display: none !important;
+}
+
+html[data-motion="reduced"] .msg--sent .msg__bubble,
+html[data-motion="reduced"] .msg--pulse .msg__bubble,
+html[data-motion="reduced"] .typing i,
+html[data-motion="reduced"] .page-enter,
+html[data-motion="reduced"] .is-done .tick-draw path {
+  animation: none !important;
+}
+
+html[data-motion="reduced"] .is-done .tick-draw path {
+  stroke-dashoffset: 0;
+}

@@ -1,0 +1,477 @@
+/* =========================================================
+   OLM MSG — pixel layer
+   Static dot-matrix details, boot screen, About composition
+   ("Nothing to hide" editorial spread), lock rings and the
+   /kit motion lab. Loaded after views.css, before motion.css.
+   Animations here use opacity/transform only.
+   ========================================================= */
+
+/* ---------- Glyph utility ---------- */
+
+.glyph,
+.glyph-display {
+  font-family: var(--font-glyph);
+  font-variation-settings: "wght" 700, "ELGR" 1, "ELSH" 16;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+/* ---------- Boot screen ---------- */
+
+.boot {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 22px;
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.boot__brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-glyph);
+  font-variation-settings: "wght" 700, "ELGR" 1, "ELSH" 16;
+  font-weight: 700;
+  font-size: clamp(46px, 9vw, 76px);
+  line-height: 1;
+  letter-spacing: 0.015em;
+  color: var(--text);
+}
+
+.boot__brand .brand-bracket {
+  color: var(--text-3);
+}
+
+.boot__dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 6px;
+  border-radius: 0;
+  background: var(--red);
+  animation: boot-blink 1.1s steps(1, end) infinite;
+}
+
+.boot__bar {
+  display: flex;
+  gap: 5px;
+}
+
+.boot__bar i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  background: var(--border-strong);
+  border-radius: 0;
+  animation: boot-step 1.2s steps(1, end) infinite;
+}
+
+.boot__bar i:nth-child(1) { animation-delay: 0ms; }
+.boot__bar i:nth-child(2) { animation-delay: 100ms; }
+.boot__bar i:nth-child(3) { animation-delay: 200ms; }
+.boot__bar i:nth-child(4) { animation-delay: 300ms; }
+.boot__bar i:nth-child(5) { animation-delay: 400ms; }
+.boot__bar i:nth-child(6) { animation-delay: 500ms; }
+.boot__bar i:nth-child(7) { animation-delay: 600ms; }
+.boot__bar i:nth-child(8) { animation-delay: 700ms; }
+.boot__bar i:nth-child(9) { animation-delay: 800ms; }
+.boot__bar i:nth-child(10) { animation-delay: 900ms; }
+
+.boot__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+@keyframes boot-step {
+  0%, 100% { opacity: 0.25; }
+  15% { opacity: 1; }
+  40% { opacity: 0.25; }
+}
+
+@keyframes boot-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot__dot,
+  .boot__bar i {
+    animation: none;
+  }
+  .boot__bar i {
+    opacity: 0.8;
+  }
+}
+
+html[data-motion="reduced"] .boot__dot,
+html[data-motion="reduced"] .boot__bar i {
+  animation: none;
+}
+
+/* ---------- Key generation block (register step 2) ---------- */
+
+.keygen {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-1);
+  color: var(--text);
+}
+
+.keygen svg {
+  width: 28px;
+  height: 28px;
+}
+
+.keygen.is-spinning svg {
+  animation: blink 0.9s steps(1, end) infinite;
+}
+
+html[data-motion="reduced"] .keygen.is-spinning svg {
+  animation: none;
+}
+
+/* ---------- Lock rings (unlock screen; ceremony runs in GlyphStage) ---------- */
+
+.lock-rings {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto;
+}
+
+.lock-rings__ring {
+  position: absolute;
+  border: 1px dotted var(--border-strong);
+  border-radius: 0;
+}
+
+.lock-rings__ring:nth-child(1) {
+  inset: 0;
+  border-color: var(--text-2);
+}
+
+.lock-rings__ring:nth-child(2) {
+  inset: 10px;
+  border-color: var(--border-strong);
+}
+
+.lock-rings__ring:nth-child(3) {
+  inset: 20px;
+  border-color: var(--border);
+}
+
+.lock-rings__core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--bg-1);
+  color: var(--text);
+}
+
+.lock-rings__core svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lock-rings.is-active .lock-rings__ring {
+  border-color: var(--red-line);
+}
+
+.lock-rings.is-active .lock-rings__core {
+  border-color: var(--red);
+  color: var(--red-text);
+}
+
+/* =========================================================
+   About — editorial spread
+   ========================================================= */
+
+.about-page {
+  max-width: 1080px;
+}
+
+.about-head {
+  padding-top: 8px;
+}
+
+.about-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.about-index::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--red);
+}
+
+.about-title {
+  margin: 18px 0 0;
+  font-family: var(--font-sans);
+  font-size: clamp(44px, 6.4vw, 84px);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.about-lead {
+  max-width: 58ch;
+  margin: 18px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* Hero: dot-matrix wordmark stage + spec manifest */
+
+.about-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+  margin-top: 36px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--bg-1);
+}
+
+.about-hero__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  padding: 40px 28px;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+  background-color: var(--bg-1);
+  background-image: radial-gradient(circle, rgba(245, 245, 245, 0.11) 1px, transparent 1.35px);
+  background-size: 12px 12px;
+}
+
+.about-hero__stage::before,
+.about-hero__stage::after {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--text-3);
+  content: "";
+}
+
+.about-hero__stage::before {
+  left: 14px;
+  top: 14px;
+}
+
+.about-hero__stage::after {
+  right: 14px;
+  bottom: 14px;
+}
+
+.about-hero__hint {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+
+.about-wordmark {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-glyph);
+  font-variation-settings: "wght" 700, "ELGR" 1, "ELSH" 16;
+  font-weight: 700;
+  font-size: clamp(60px, 11vw, 156px);
+  line-height: 0.82;
+  letter-spacing: 0.015em;
+  color: var(--text);
+  white-space: nowrap;
+  user-select: none;
+  opacity: 1;
+}
+
+/* Hidden only for the single frame before the reveal scene paints its
+   opaque cover — prevents a flash of the finished wordmark. */
+.about-wordmark.is-veiled {
+  opacity: 0;
+}
+
+.about-manifest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: stretch;
+  margin: 0;
+  padding: 0;
+}
+
+.about-manifest__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.about-manifest__item:last-child {
+  border-bottom: 0;
+}
+
+.about-manifest__item dt {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.about-manifest__item dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text);
+  text-align: right;
+  word-break: break-word;
+}
+
+/* Columns below the hero */
+
+.about-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.about-footnote {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+
+@media (max-width: 900px) {
+  .about-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-hero__stage {
+    min-height: 220px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .about-hero__stage {
+    min-height: 180px;
+    padding: 32px 16px;
+  }
+
+  .about-manifest__item {
+    padding: 12px 16px;
+  }
+
+  .about-wordmark {
+    font-size: clamp(48px, 15vw, 76px);
+  }
+}
+
+/* =========================================================
+   Motion lab (/kit)
+   ========================================================= */
+
+.motion-lab {
+  display: grid;
+  gap: 16px;
+}
+
+.motion-lab__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.motion-lab__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 168px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, rgba(245, 245, 245, 0.12) 1px, transparent 1.35px);
+  background-size: 12px 12px;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.motion-lab__label {
+  position: relative;
+  z-index: 1;
+  padding: 4px 8px;
+  background: var(--bg);
+  color: var(--text-2);
+}
+
+.motion-lab__note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.kit-stack .motion-lab {
+  min-width: 0;
+}
